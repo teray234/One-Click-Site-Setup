@@ -123,7 +123,7 @@ class One_Click_Site_Setup {
 		$timezone = isset( $_POST['ocss_timezone'] ) ? sanitize_text_field( wp_unslash( $_POST['ocss_timezone'] ) ) : '';
 		if ( $timezone && in_array( $timezone, timezone_identifiers_list(), true ) ) {
 			update_option( 'timezone_string', $timezone );
-			delete_option( 'gmt_offset' );
+			update_option( 'gmt_offset', 0 );
 			$results[] = sprintf(
 				/* translators: %s: timezone */
 				__( 'Timezone set to "%s".', 'one-click-site-setup' ),
@@ -137,10 +137,10 @@ class One_Click_Site_Setup {
 			'/%postname%/'                => __( 'Post name', 'one-click-site-setup' ),
 			'/%year%/%monthnum%/%day%/%postname%/' => __( 'Day and name', 'one-click-site-setup' ),
 			'/%year%/%monthnum%/%postname%/'      => __( 'Month and name', 'one-click-site-setup' ),
-			'/?p=%post_id%'               => __( 'Plain', 'one-click-site-setup' ),
+			''                            => __( 'Plain', 'one-click-site-setup' ),
 			'/%category%/%postname%/'     => __( 'Category and name', 'one-click-site-setup' ),
 		);
-		if ( $permalink && array_key_exists( $permalink, $allowed_permalinks ) ) {
+		if ( array_key_exists( $permalink, $allowed_permalinks ) ) {
 			global $wp_rewrite;
 			$wp_rewrite->set_permalink_structure( $permalink );
 			$wp_rewrite->flush_rules();
@@ -267,8 +267,18 @@ class One_Click_Site_Setup {
 		$created = 0;
 		foreach ( $pages as $page_data ) {
 			// Skip if a page with the same title already exists.
-			$existing = get_page_by_title( $page_data['title'], OBJECT, 'page' );
-			if ( $existing ) {
+			$existing_query = new WP_Query(
+				array(
+					'post_type'              => 'page',
+					'title'                  => $page_data['title'],
+					'posts_per_page'         => 1,
+					'fields'                 => 'ids',
+					'no_found_rows'          => true,
+					'update_post_meta_cache' => false,
+					'update_post_term_cache' => false,
+				)
+			);
+			if ( $existing_query->have_posts() ) {
 				continue;
 			}
 			$page_id = wp_insert_post(
@@ -321,7 +331,7 @@ class One_Click_Site_Setup {
 			'/%postname%/'                => __( 'Post name (recommended)', 'one-click-site-setup' ),
 			'/%year%/%monthnum%/%day%/%postname%/' => __( 'Day and name', 'one-click-site-setup' ),
 			'/%year%/%monthnum%/%postname%/'      => __( 'Month and name', 'one-click-site-setup' ),
-			'/?p=%post_id%'               => __( 'Plain', 'one-click-site-setup' ),
+			''                            => __( 'Plain', 'one-click-site-setup' ),
 			'/%category%/%postname%/'     => __( 'Category and name', 'one-click-site-setup' ),
 		);
 		?>
