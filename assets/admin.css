@@ -1,0 +1,47 @@
+.ocss-wrap {
+	max-width: 720px;
+}
+
+.ocss-panel {
+	background: #fff;
+	border: 1px solid #dcdcde;
+	border-left-width: 4px;
+	box-shadow: 0 1px 1px rgba(0, 0, 0, 0.04);
+	margin: 16px 0 24px;
+	padding: 12px 16px 16px;
+}
+
+.ocss-panel--danger {
+	border-left-color: #d63638;
+}
+
+.ocss-panel h2 {
+	margin-top: 0.4em;
+}
+
+.ocss-list {
+	list-style: disc;
+	margin-left: 1.4em;
+}
+
+.ocss-results ul {
+	list-style: disc;
+	margin: 0.5em 0 0.5em 1.4em;
+}
+
+.ocss-errors {
+	color: #d63638;
+}
+
+.wrap .button.ocss-run-button {
+	background: #d63638;
+	border-color: #b32d2e;
+	color: #fff;
+}
+
+.wrap .button.ocss-run-button:hover,
+.wrap .button.ocss-run-button:focus {
+	background: #b32d2e;
+	border-color: #8a2424;
+	color: #fff;
+}
