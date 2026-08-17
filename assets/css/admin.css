@@ -1,0 +1,18 @@
+.ocss-wrap h1 {
+	margin-bottom: 0.4em;
+}
+
+.ocss-intro {
+	color: #50575e;
+	margin-bottom: 1.5em;
+	font-size: 14px;
+}
+
+.ocss-results ul {
+	list-style: disc;
+	margin-left: 1.5em;
+}
+
+.ocss-results ul li {
+	margin-bottom: 4px;
+}
